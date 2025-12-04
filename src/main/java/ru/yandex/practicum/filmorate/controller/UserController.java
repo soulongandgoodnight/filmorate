@@ -38,7 +38,7 @@ public class UserController {
     @PutMapping
     public User update(@Valid @RequestBody User user) {
         if (user.getId() == null || !users.containsKey(user.getId())) {
-            String message = "Пользователь с ID " + (user.getId() != null ? user.getId() : "не указан") + " не найден";
+            String message = "Пользователь с ID " + (user.getId() != null ? user.getId() : "[не указан]") + " не найден";
             log.error("Ошибка: {}", message);
             throw new ValidationException(message);
         }

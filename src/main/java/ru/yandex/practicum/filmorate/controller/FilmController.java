@@ -35,7 +35,7 @@ public class FilmController {
     @PutMapping
     public Film update(@Valid @RequestBody Film film) {
         if (film.getId() == null || !films.containsKey(film.getId())) {
-            String message = "Фильм с ID " + (film.getId() != null ? film.getId() : "не указан") + " не найден";
+            String message = "Фильм с ID " + (film.getId() != null ? film.getId() : "[не указан]") + " не найден";
             log.error("Ошибка: {}", message);
             throw new ValidationException(message);
         }
