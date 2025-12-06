@@ -2,7 +2,7 @@ package ru.yandex.practicum.filmorate.controller;
 
 
 import jakarta.validation.Valid;
-import jakarta.validation.ValidationException;
+import ru.yandex.practicum.filmorate.exception.ValidationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.filmorate.model.User;
@@ -51,8 +51,8 @@ public class UserController {
         return user;
     }
 
-    private void validateUser (User user) {
-        if(user.getBirthday() == null) {
+    private void validateUser(User user) {
+        if (user.getBirthday() == null) {
             String message = "Дата рождения не может быть null";
             log.error("Ошибка валидации пользователя: {}",message);
             throw new ValidationException(message);
