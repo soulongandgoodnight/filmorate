@@ -128,6 +128,7 @@ public class FilmControllerTest {
 
         mockMvc.perform(post("/films")
                         .contentType(MediaType.APPLICATION_JSON)
+                        .accept(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(notValidFilm)))
                 .andExpect(status().isBadRequest());
     }

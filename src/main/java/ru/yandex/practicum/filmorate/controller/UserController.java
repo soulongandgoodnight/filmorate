@@ -1,10 +1,10 @@
 package ru.yandex.practicum.filmorate.controller;
 
-
-import jakarta.validation.Valid;
+import org.springframework.validation.annotation.Validated;
 import ru.yandex.practicum.filmorate.exception.ValidationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
+import ru.yandex.practicum.filmorate.model.Marker;
 import ru.yandex.practicum.filmorate.model.User;
 
 import java.util.Collection;
@@ -14,6 +14,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/users")
 @Slf4j
+@Validated
 public class UserController {
 
     private final Map<Long, User> users = new HashMap<>();
@@ -24,7 +25,7 @@ public class UserController {
     }
 
     @PostMapping
-    public User create(@Valid @RequestBody User user) {
+    public User create(@Validated(Marker.OnCreate.class) @RequestBody User user) {
         validateUser(user);
         if (user.getName() == null || user.getName().isBlank()) {
             user.setName(user.getLogin());
@@ -36,7 +37,7 @@ public class UserController {
     }
 
     @PutMapping
-    public User update(@Valid @RequestBody User user) {
+    public User update(@Validated(Marker.OnUpdate.class) @RequestBody User user) {
         if (user.getId() == null || !users.containsKey(user.getId())) {
             String message = "Пользователь с ID " + (user.getId() != null ? user.getId() : "[не указан]") + " не найден";
             log.error("Ошибка: {}", message);

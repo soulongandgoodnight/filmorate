@@ -1,10 +1,11 @@
 package ru.yandex.practicum.filmorate.controller;
 
-import jakarta.validation.Valid;
+import org.springframework.validation.annotation.Validated;
 import ru.yandex.practicum.filmorate.exception.ValidationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.filmorate.model.Film;
+import ru.yandex.practicum.filmorate.model.Marker;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -15,6 +16,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/films")
 @Slf4j
+@Validated
 public class FilmController {
     private final Map<Long, Film> films = new HashMap<>();
 
@@ -24,7 +26,7 @@ public class FilmController {
     }
 
     @PostMapping
-    public Film create(@Valid @RequestBody Film film) {
+    public Film create(@Validated(Marker.OnCreate.class) @RequestBody Film film) {
         validateFilm(film);
         film.setId(getNextId());
         films.put(film.getId(), film);
@@ -33,7 +35,8 @@ public class FilmController {
     }
 
     @PutMapping
-    public Film update(@Valid @RequestBody Film film) {
+    @Validated(Marker.OnUpdate.class)
+    public Film update(@Validated(Marker.OnUpdate.class) @RequestBody Film film) {
         if (film.getId() == null || !films.containsKey(film.getId())) {
             String message = "Фильм с ID " + (film.getId() != null ? film.getId() : "[не указан]") + " не найден";
             log.error("Ошибка: {}", message);
